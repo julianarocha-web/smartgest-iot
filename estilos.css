@@ -1,0 +1,121 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #292640;
+  background: #f6f3fc;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top right, #e9e2fb, transparent 55%);
+}
+
+.contenedor { max-width: 1120px; margin: auto; padding: clamp(24px, 6vw, 72px) clamp(16px, 4vw, 40px); }
+.superior { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.marca { color: #5d4384; font-weight: 800; letter-spacing: .04em; }
+h1 { margin: 8px 0; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.04; letter-spacing: -.045em; }
+.descripcion, .panel p { margin: 0; color: #56516b; line-height: 1.6; }
+.conexion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1px solid #e2d9ef;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.punto { width: 10px; height: 10px; border-radius: 50%; background: #a36313; flex: none; }
+.punto.conectado { background: #24794d; }
+.punto.error { background: #aa3753; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.tarjeta, .panel {
+  border: 1px solid #e2d9ef;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 8px 24px #36285d0b;
+}
+.tarjeta { background: linear-gradient(160deg, var(--fondo), #fff 74%); }
+.tarjeta:nth-child(1) { --fondo: #fbe5ec; --luz: #be3d60; }
+.tarjeta:nth-child(2) { --fondo: #fcf1d4; --luz: #a2650c; }
+.tarjeta:nth-child(3) { --fondo: #dff4e8; --luz: #248257; }
+.bombilla {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--fondo);
+  color: var(--luz);
+  border: 1px solid currentColor;
+}
+.bombilla::before {
+  content: '';
+  width: 23px;
+  height: 23px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.tarjeta[data-estado="encendida"] .bombilla::before { background: currentColor; box-shadow: 0 0 12px currentColor; }
+.tarjeta h2 { margin: 16px 0 6px; font-size: 1.35rem; }
+.estado, .solicitud { margin: 0; color: #56516b; font-size: .9rem; line-height: 1.45; }
+.estado { font-weight: 650; }
+.solicitud { min-height: 3.8em; padding-top: 6px; overflow-wrap: anywhere; }
+.solicitud[data-tipo="error"] { color: #95334b; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.encender { background: #523b78; color: white; }
+.apagar { background: #eee7f8; color: #44305f; }
+button:not(:disabled):hover { filter: brightness(.92); }
+button:disabled { cursor: not-allowed; opacity: .55; }
+button:focus-visible { outline: 3px solid #7652ab; outline-offset: 3px; }
+.panel { margin-top: 20px; background: #fff; }
+.panel h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.registro { margin-top: 14px; padding-top: 12px; border-top: 1px solid #ebe4f3; font-size: .9rem; overflow-wrap: anywhere; }
+.nota { margin-top: 16px; color: #56516b; font-size: .82rem; line-height: 1.5; }
+
+.camara { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.vista-camara {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #ece5f8;
+  border-radius: 18px;
+}
+.vista-camara video, .vista-camara canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+.vista-camara canvas { pointer-events: none; }
+.camara .estado-camara { margin-top: 10px; overflow-wrap: anywhere; }
+.estado-camara[data-error="true"] { color: #95334b; }
+.datos-gesto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.datos-gesto > div { background: #f3edf9; border-radius: 12px; padding: 10px; }
+.datos-gesto dt { font-size: .875rem; color: #56516b; }
+.datos-gesto dd { margin: 4px 0 0; font-weight: 700; }
+.guia-gestos { margin: 6px 0 12px; padding-left: 20px; color: #56516b; line-height: 1.5; }
+.camara .privacidad-camara { font-size: .875rem; }
+
+@media (max-width: 760px) {
+  .tarjetas { grid-template-columns: 1fr; margin-top: 24px; }
+  .camara { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartGest | Panel de control</title>
+  <link rel="stylesheet" href="./estilos.css" />
+</head>
+<body>
+  <main class="contenedor">
+    <header class="superior">
+      <div>
+        <div class="marca">SmartGest</div>
+        <h1>Control de iluminación</h1>
+        <p class="descripcion">Encendé y apagá las luces de tu ESP32 simulado en Wokwi.</p>
+      </div>
+      <div class="conexion" role="status" aria-live="polite">
+        <span class="punto" id="punto-conexion"></span>
+        <span id="texto-conexion">Conectando con MQTT...</span>
+      </div>
+    </header>
+
+    <section class="tarjetas" aria-label="Controles de luces">
+      <article class="tarjeta">
+        <div class="bombilla" aria-hidden="true"></div>
+        <h2>Luz roja</h2>
+        <p class="estado" id="estado-1" role="status">Sin estado confirmado</p><p class="solicitud" id="solicitud-1" role="status"></p>
+        <div class="botones"><button class="encender" data-led="1" data-estado="true" disabled>Encender</button><button class="apagar" data-led="1" data-estado="false" disabled>Apagar</button></div>
+      </article>
+      <article class="tarjeta">
+        <div class="bombilla" aria-hidden="true"></div>
+        <h2>Luz amarilla</h2>
+        <p class="estado" id="estado-2" role="status">Sin estado confirmado</p><p class="solicitud" id="solicitud-2" role="status"></p>
+        <div class="botones"><button class="encender" data-led="2" data-estado="true" disabled>Encender</button><button class="apagar" data-led="2" data-estado="false" disabled>Apagar</button></div>
+      </article>
+      <article class="tarjeta">
+        <div class="bombilla" aria-hidden="true"></div>
+        <h2>Luz verde</h2>
+        <p class="estado" id="estado-3" role="status">Sin estado confirmado</p><p class="solicitud" id="solicitud-3" role="status"></p>
+        <div class="botones"><button class="encender" data-led="3" data-estado="true" disabled>Encender</button><button class="apagar" data-led="3" data-estado="false" disabled>Apagar</button></div>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-camara">
+      <h2 id="titulo-camara">Control con gestos</h2>
+      <div class="camara">
+        <div class="vista-camara">
+          <p id="camara-vacia">Vista previa de la cámara</p>
+          <video id="video-camara" autoplay muted playsinline hidden></video>
+          <canvas id="puntos-camara" aria-hidden="true" hidden></canvas>
+        </div>
+        <div>
+          <div class="botones">
+            <button type="button" class="encender" id="activar-camara">Activar cámara</button>
+            <button type="button" class="apagar" id="desactivar-camara" disabled>Desactivar cámara</button>
+          </div>
+          <p id="estado-camara" class="estado-camara" role="status">Cámara desactivada.</p>
+          <dl class="datos-gesto">
+            <div><dt>Gesto</dt><dd id="gesto-camara" aria-live="polite">—</dd></div>
+            <div><dt>Luz seleccionada</dt><dd id="luz-camara" aria-live="polite">Ninguna</dd></div>
+          </dl>
+          <p>Mostrá una sola mano y sostené el gesto durante 800 ms.</p>
+          <ul class="guia-gestos">
+            <li>1 dedo: roja · 2 dedos: amarilla · 3 dedos: verde</li>
+            <li>Mano abierta: encender · Puño: apagar</li>
+          </ul>
+          <p class="privacidad-camara">El video se procesa en tu navegador, sin grabación ni envío de imágenes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-actividad">
+      <h2 id="titulo-actividad">Actividad del sistema</h2>
+      <p>Los botones envían solicitudes a n8n. n8n consulta <strong>Config_Base</strong> y, si corresponde, envía la orden a Wokwi. El estado que se muestra aquí se actualiza cuando la ESP32 confirma el cambio.</p>
+      <div class="registro" id="actividad" aria-live="polite">Esperando conexión...</div>
+    </section>
+    <p class="nota">Proyecto académico · Broker público de HiveMQ. No envíes datos privados. Mantené Wokwi ejecutándose y los workflows de n8n publicados.</p>
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js" defer></script>
+  <script src="./panel.js" type="module"></script>
+</body>
+</html>
